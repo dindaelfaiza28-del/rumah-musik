@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House Of Music</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Times New Roman', Times, serif
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff5fa2,#ff8fc7,#ffc2e2);
+    height:100vh;
+}
+
+.page{
+    width:100%;
+    height:100vh;
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    padding:20px;
+}
+
+.page.active{
+    display:flex;
+}
+
+.music{
+    position:fixed;
+    bottom:-100px;
+
+    color:white;
+    font-size:40px;
+
+    animation:musicUp linear infinite;
+
+    z-index:1;
+}
+
+.music1{
+    left:10%;
+    animation-duration:7s;
+}
+
+.music2{
+    left:30%;
+    animation-duration:9s;
+}
+
+.music3{
+    left:50%;
+    animation-duration:6s;
+}
+
+.music4{
+    left:70%;
+    animation-duration:8s;
+}
+
+.music5{
+    left:90%;
+    animation-duration:10s;
+}
+
+@keyframes musicUp{
+
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-130vh);
+        opacity:0;
+    }
+
+}
+.card-container{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    justify-content:center;
+
+    z-index:2;
+}
+.card{
+    width:300px;
+
+    background:rgba(255,255,255,0.2);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:25px;
+
+    padding:20px;
+
+    border:2px solid rgba(255,255,255,0.3);
+
+    color:white;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+.profile{
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    display:block;
+
+    margin:0 auto 15px;
+
+    border:4px solid white;
+}
+h1,h2{
+    text-align:center;
+    margin-bottom:15px;
+    color:white;
+}
+p{
+    margin:7px 0;
+    line-height:1.5;
+    color:white;
+}
+.title{
+    font-weight:bold;
+}
+.next{
+    position:absolute;
+    right:20px;
+    bottom:20px;
+
+    background:white;
+    color:#ff4fa3;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+}
+.prev{
+    position:absolute;
+    left:20px;
+    bottom:20px;
+
+    background:white;
+    color:#ff4fa3;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+}
+.playlist{
+    width:90%;
+    max-width:700px;
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+
+    z-index:2;
+}
+.song{
+    display:flex;
+    align-items:center;
+
+    background:rgba(255,255,255,0.2);
+
+    padding:15px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+.song:hover{
+    transform:scale(1.02);
+}
+.song img{
+    width:90px;
+    height:90px;
+
+    border-radius:15px;
+
+    object-fit:cover;
+
+    margin-right:15px;
+}
+.song-info{
+    color:white;
+}
+.song-info h3{
+    margin-bottom:5px;
+}
+.controls{
+    margin-top:20px;
+    z-index:2;
+}
+.controls button{
+    padding:10px 18px;
+    border:none;
+    border-radius:12px;
+    margin:5px;
+    cursor:pointer;
+
+    background:white;
+    color:#ff4fa3;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="music music1">🎵</div>
+<div class="music music2">🎶</div>
+<div class="music music3">🎼</div>
+<div class="music music4">🎵</div>
+<div class="music music5">🎶</div>
+
+<div class="page active">
+
+<h1 style="font-size:55px;">
+Welcome To House Of Music
+</h1>
+
+<p style="font-size:22px;">
+Biodata dan Musik Modern 🎧
+</p>
+
+<button class="next" onclick="nextPage()">
+Next ➜
+</button>
+
+</div>
+
+<div class="page">
+
+<div class="card-container">
+
+<div class="card">
+
+<img src="c:\Users\ASUS\Downloads\lut kuning telor.jpg.jpeg" class="profile">
+
+<h2>Biodata</h2>
+
+<p><span class="title">Nama:</span> Azzah Luthfi Nabila</p>
+<p><span class="title">Kelas:</span> XI-E</p>
+<p><span class="title">Hobi:</span> Nyinden</p>
+<p><span class="title">Cita-Cita:</span> Menggantikan Niken Salindri</p>
+
+</div>
+
+<div class="card">
+
+<img src="c:\Users\ASUS\Downloads\cayya aya.jpeg" class="profile">
+
+<h2>Biodata</h2>
+
+<p><span class="title">Nama:</span> Cahya Fitri Ansari</p>
+<p><span class="title">Kelas:</span> XI-E</p>
+<p><span class="title">Hobi:</span> Makan Orang</p>
+<p><span class="title">Cita-Cita:</span> Mafia Sholawat</p>
+
+
+</div>
+
+</div>
+
+<button class="prev" onclick="prevPage()">⬅ Back</button>
+<button class="next" onclick="nextPage()">Next ➜</button>
+
+</div>
+
+<div class="page">
+
+<div class="card-container">
+
+<div class="card">
+
+<img src="c:\Users\ASUS\Downloads\bidadayi gumush.jpeg" class="profile">
+
+<h2>Biodata</h2>
+
+<p><span class="title">Nama:</span> Chelsea Nindy Pramudita</p>
+<p><span class="title">Kelas:</span> XI-E</p>
+<p><span class="title">Hobi:</span> Nonton Twins Botak</p>
+<p><span class="title">Cita-Cita:</span> Ketua Genk Twins Botak</p>
+
+</div>
+
+<div class="card">
+
+<img src="c:\Users\ASUS\Downloads\gendis.jpg.jpeg" class="profile">
+
+<h2>Biodata</h2>
+
+<p><span class="title">Nama:</span> Chika Gendis Putri Caty</p>
+<p><span class="title">Kelas:</span> XI-E</p>
+<p><span class="title">Hobi:</span> Masak Sampai Gosong</p>
+<p><span class="title">Cita-Cita:</span> Jadi Juri Master Chef</p>
+
+
+</div>
+
+</div>
+
+<button class="prev" onclick="prevPage()">⬅ Back</button>
+<button class="next" onclick="nextPage()">Next ➜</button>
+
+</div>
+
+<div class="page">
+
+<div class="card-container">
+
+<div class="card">
+
+<img src="c:\Users\ASUS\Downloads\fav person2.jpg.jpeg" class="profile">
+
+<h2>Biodata</h2>
+
+<p><span class="title">Nama:</span> Dinda Elfaiza Kania</p>
+<p><span class="title">Kelas:</span> XI-E</p>
+<p><span class="title">Hobi:</span> Keliling BLK</p>
+<p><span class="title">Cita-Cita:</span> Pemegang BLK</p>
+
+
+</div>
+
+<div class="card">
+
+<img src="c:\Users\ASUS\Downloads\foto taliafril.jpeg" class="profile">
+
+<h2>Biodata</h2>
+
+<p><span class="title">Nama:</span> Talita Afrilia Raisya Putri</p>
+<p><span class="title">Kelas:</span> XI-E</p>
+<p><span class="title">Hobi:</span> Mencintai Dalam Diam</p>
+<p><span class="title">Cita-Cita:</span> Menguasai Hatinya</p>
+
+</div>
+
+</div>
+
+<button class="prev" onclick="prevPage()">⬅ Back</button>
+<button class="next" onclick="nextPage()">Next ➜</button>
+
+</div>
+
+<div class="page">
+
+<div class="card-container">
+
+<div class="card">
+
+<h2>Musik Modern</h2>
+
+<p>
+Musik modern adalah musik yang berkembang mengikuti zaman dan menggunakan teknologi modern.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Genre Musik</h2>
+
+<p><b>Pop</b> = musik populer dan mudah didengar.</p>
+<p><b>Rock</b> = musik dengan gitar kuat.</p>
+<p><b>Jazz</b> = musik santai dan improvisasi.</p>
+
+</div>
+
+</div>
+
+<button class="prev" onclick="prevPage()">⬅ Back</button>
+<button class="next" onclick="nextPage()">Next ➜</button>
+
+</div>
+
+<div class="page">
+
+<div class="card-container">
+
+<div class="card">
+
+<img src="c:\Users\ASUS\Downloads\gitar-elektrik.jpeg" class="profile">
+
+<h2>Gitar Elektrik</h2>
+
+<p>
+Alat musik modern yang sering digunakan pada musik rock dan pop.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="c:\Users\ASUS\Downloads\drum.jpeg" class="profile">
+
+<h2>Drum</h2>
+
+<p>
+Digunakan untuk mengatur irama dalam musik modern.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="c:\Users\ASUS\Downloads\keboard.jpeg" class="profile">
+
+<h2>Keyboard</h2>
+
+<p>
+Alat musik elektronik dengan banyak suara musik.
+</p>
+
+</div>
+
+</div>
+
+<button class="prev" onclick="prevPage()">⬅ Back</button>
+<button class="next" onclick="nextPage()">Next ➜</button>
+
+</div>
+
+<div class="page">
+
+<div class="card-container">
+
+<div class="card">
+
+<h2>Genre Pop</h2>
+
+<p>• Taylor Swift</p>
+<p>• Ariana Grande</p>
+
+</div>
+
+<div class="card">
+
+<h2>Genre Rock</h2>
+
+<p>• Avril Lavigne</p>
+<p>• Paramore</p>
+
+</div>
+
+<div class="card">
+
+<h2>Genre Jazz</h2>
+
+<p>• Laufey</p>
+<p>• Frank Sinatra</p>
+
+</div>
+
+</div>
+
+<button class="prev" onclick="prevPage()">⬅ Back</button>
+<button class="next" onclick="nextPage()">Next ➜</button>
+
+</div>
+
+<div class="page">
+
+<h1 style="margin-bottom:20px;">
+Playlist Spotify 🎵
+</h1>
+
+<div class="playlist">
+
+<div class="song" onclick="playMusic('lagu1.mp3')">
+
+<img src="album1.jpg">
+
+<div class="song-info">
+
+<h3>Perfect</h3>
+<p>Ed Sheeran</p>
+
+</div>
+
+</div>
+
+<div class="song" onclick="playMusic('lagu2.mp3')">
+
+<img src="album2.jpg">
+
+<div class="song-info">
+
+<h3>Blue</h3>
+<p>Yung Kai</p>
+
+</div>
+
+</div>
+
+<div class="song" onclick="playMusic('lagu3.mp3')">
+
+<img src="album3.jpg">
+
+<div class="song-info">
+
+<h3>Night Changes</h3>
+<p>One Direction</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="controls">
+
+<button onclick="stopMusic()">
+Stop Music
+</button>
+
+<button onclick="nextSong()">
+Next Song
+</button>
+
+</div>
+
+<button class="prev" onclick="prevPage()">⬅ Back</button>
+
+</div>
+
+<script>
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+
+function showPage(index){
+
+    pages.forEach((page)=>{
+        page.classList.remove("active");
+    });
+
+    pages[index].classList.add("active");
+}
+
+function nextPage(){
+
+    currentPage++;
+
+    if(currentPage >= pages.length){
+        currentPage = 0;
+    }
+
+    showPage(currentPage);
+}
+
+function prevPage(){
+
+    currentPage--;
+
+    if(currentPage < 0){
+        currentPage = pages.length - 1;
+    }
+
+    showPage(currentPage);
+}
+
+
+const songs = [
+"lagu1.mp3",
+"lagu2.mp3",
+"lagu3.mp3"
+];
+
+let currentSong = 0;
+
+const audio = new Audio();
+
+function playMusic(song){
+
+    audio.src = song;
+
+    audio.play();
+
+    currentSong = songs.indexOf(song);
+}
+
+function stopMusic(){
+
+    audio.pause();
+}
+
+function nextSong(){
+
+    currentSong++;
+
+    if(currentSong >= songs.length){
+        currentSong = 0;
+    }
+
+    audio.src = songs[currentSong];
+
+    audio.play();
+}
+
+</script>
+
+</body>
+</html>
